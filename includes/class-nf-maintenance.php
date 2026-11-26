@@ -79,9 +79,11 @@ if ( !class_exists( 'Nf_Maintenance' ) ) {
 
         public function deactivate_self() {
             deactivate_plugins( plugin_basename( dirname( dirname( __FILE__ ) ) . '/maintenance-mode-for-woocommerce.php' ) );
+            // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Clearing core activation flag after self-deactivation; no user input is processed.
             if ( isset( $_GET['activate'] ) ) {
                 unset( $_GET['activate'] );
             }
+            // phpcs:enable WordPress.Security.NonceVerification.Recommended
         }
 
 

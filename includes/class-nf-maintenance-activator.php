@@ -28,7 +28,7 @@ if ( !class_exists( 'Nf_Maintenance_Activator' ) ) {
             if ( class_exists( 'WooCommerce' ) ) {
                 $is_woo = true;
             } else {
-                $active_plugins = apply_filters( 'active_plugins', get_option( 'active_plugins', array() ) );
+                $active_plugins = get_option( 'active_plugins', array() );
                 if ( is_array( $active_plugins ) && in_array( 'woocommerce/woocommerce.php', $active_plugins, true ) ) {
                     $is_woo = true;
                 } elseif ( is_multisite() ) {

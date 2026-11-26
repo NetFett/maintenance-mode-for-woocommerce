@@ -57,6 +57,7 @@ if ( !class_exists( 'Nf_Maintenance_Public' ) ) {
                         }
                     // WPML support
                     } elseif ( has_filter( 'wpml_object_id' ) ) {
+                        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML API filter.
                         $wpml_id = apply_filters( 'wpml_object_id', $target_id, 'page', true );
                         if ( ! empty( $wpml_id ) ) {
                             $target_id = (int) $wpml_id;
@@ -110,11 +111,11 @@ if ( !class_exists( 'Nf_Maintenance_Public' ) ) {
 
             self::$banner_rendered = true;
 
-            $settings_url = esc_url( add_query_arg(
+            $settings_url = add_query_arg(
                 'page',
                 $this->plugin_name,
                 get_admin_url() . 'admin.php'
-            ) );
+            );
             ?>
             <div id="mmfw-frontend-banner" class="mmfw-frontend-banner">
                 <div class="mmfw-banner-inner">
@@ -125,7 +126,7 @@ if ( !class_exists( 'Nf_Maintenance_Public' ) ) {
                             <?php echo esc_html__( 'Customers are currently redirected to the maintenance page.', 'maintenance-mode-for-woocommerce' ); ?>
                         </span>
                     </div>
-                    <a href="<?php echo $settings_url; ?>" class="mmfw-banner-btn">
+                    <a href="<?php echo esc_url( $settings_url ); ?>" class="mmfw-banner-btn">
                         <?php echo esc_html__( 'Settings', 'maintenance-mode-for-woocommerce' ); ?>
                     </a>
                 </div>

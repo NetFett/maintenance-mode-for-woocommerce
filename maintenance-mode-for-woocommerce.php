@@ -4,7 +4,7 @@
  * @wordpress-plugin
  * Plugin Name:       Maintenance mode for WooCommerce
  * Description:       Put WooCommerce in maintenance mode, without affecting other parts of a website.
- * Version:           1.3.1
+ * Version:           1.3.2
  * Author:            netfett
  * Author URI:        https://netfett.de
  * License:           GPL-2.0+
@@ -16,15 +16,13 @@
  * Requires Plugins:  woocommerce
  * WC requires at least: 9.0
  * WC tested up to:   10.9.4
- * Tested up to:      7.1
- * Stable tag:        1.3.1
  */
 
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-const NF_MAINTENANCE_VERSION = '1.3.1';
+const NF_MAINTENANCE_VERSION = '1.3.2';
 
 
 if ( !function_exists( 'nf_maintenance_activate' ) ) {
@@ -54,9 +52,11 @@ register_deactivation_hook( __FILE__, 'nf_maintenance_deactivate' );
 if ( version_compare( PHP_VERSION, '8.2', '<' ) ) {
     add_action( 'admin_init', function() {
         deactivate_plugins( plugin_basename( __FILE__ ) );
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Clearing core activation flag after self-deactivation; no user input is processed.
         if ( isset( $_GET['activate'] ) ) {
             unset( $_GET['activate'] );
         }
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
     } );
     add_action( 'admin_notices', function() {
         ?>
